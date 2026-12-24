@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+python-service/.venv/
+python-service/venv/
+__pycache__/
+*.pyc
+
+# Environment files
+.env
+backend/.env
+frontend/.env
+python-service/.env
+
+# Build outputs
+frontend/dist/
+dist/
+
+# Runtime storage & local database files
+backend/uploads/
+backend/data/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

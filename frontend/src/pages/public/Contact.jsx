@@ -1,4 +1,5 @@
 import { useState } from "react";
+import api, { getApiErrorMessage } from "../../services/api.js";
 import InputField from "../../components/InputField.jsx";
 import Button from "../../components/Button.jsx";
 import Alert from "../../components/Alert.jsx";
@@ -62,14 +63,17 @@ export default function Contact() {
 
     setStatus("sending");
     try {
-      // TEMPORARY: pretend to send. In Phase 6 this becomes:
-      // await axios.post("/api/contact", values);
-      await new Promise((resolve) => setTimeout(resolve, 800));
+      await api.post("/api/contact", {
+        name: values.name.trim(),
+        email: values.email.trim(),
+        subject: values.subject.trim(),
+        message: values.message.trim(),
+      });
 
       setValues(emptyForm);
       setStatus("success");
     } catch (err) {
-      setStatus("error");
+      setStatus(getApiErrorMessage(err, "Something went wrong. Please try again later."));
     }
   };
 
@@ -92,10 +96,8 @@ export default function Contact() {
                 Thank you! Your message has been submitted.
               </Alert>
             )}
-            {status === "error" && (
-              <Alert type="error">
-                Something went wrong. Please try again later.
-              </Alert>
+            {status !== "idle" && status !== "sending" && status !== "success" && (
+              <Alert type="error">{status}</Alert>
             )}
 
             <form onSubmit={handleSubmit} noValidate>

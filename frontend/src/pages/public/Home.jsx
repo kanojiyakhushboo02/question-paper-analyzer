@@ -41,10 +41,10 @@ export default function Home() {
       <section className="hero">
         <div className="container hero-grid">
           <div>
-            <h1>Prepare Smarter with Previous-Year Question Paper Analysis.</h1>
+            <h1>Prepare Smarter with Previous Year Question Papers</h1>
             <p className="hero-text">
-              Upload your previous-year question papers and easily discover
-              repeated questions with our intelligent analysis system.
+              Upload your previous-year question papers, identify repeated
+              questions, and prepare more effectively.
             </p>
             <div className="hero-actions">
               <Button to="/signup" size="lg">

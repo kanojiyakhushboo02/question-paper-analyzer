@@ -1,41 +1,48 @@
-import { NavLink, Outlet } from "react-router-dom";
-import Button from "../components/Button.jsx";
+import { useState } from "react";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
+import Sidebar from "../components/Sidebar.jsx";
+import Topbar from "../components/Topbar.jsx";
 
-const links = [
-  { to: "/dashboard", label: "Dashboard" },
-  { to: "/upload", label: "Upload Papers" },
-  { to: "/papers", label: "Uploaded Papers" },
-  { to: "/analyze", label: "Analyze Questions" },
-  { to: "/profile", label: "Profile" },
-];
+const routeTitles = {
+  "/dashboard": "Dashboard",
+  "/upload": "Upload Papers",
+  "/papers": "Uploaded Papers",
+  "/analyze": "Analyze Questions",
+  "/faq-assistant": "FAQ Assistant",
+  "/profile": "Profile",
+};
 
 export default function StudentLayout() {
+  const { user, logout } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const pageTitle = routeTitles[location.pathname] || "Student Portal";
+
   const handleLogout = () => {
-    // Phase 1 shortcut: a full page load clears the in-memory login
-    // and lands on Home. Replaced by real logout in Phase 6.
-    window.location.replace("/");
+    logout();
+    navigate("/", { replace: true });
   };
 
   return (
-    <div className="layout-student">
-      <aside className="temp-sidebar">
-        <strong>PaperAnalyzer</strong>
-        {links.map((link) => (
-          <NavLink
-            key={link.to}
-            to={link.to}
-            className={({ isActive }) => (isActive ? "side-link active" : "side-link")}
-          >
-            {link.label}
-          </NavLink>
-        ))}
-        <Button variant="secondary" onClick={handleLogout}>
-          Logout
-        </Button>
-      </aside>
-      <main className="page">
-        <Outlet />
-      </main>
+    <div className="student-shell">
+      <Sidebar
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+        onLogout={handleLogout}
+      />
+      <div className="student-main">
+        <Topbar
+          title={pageTitle}
+          user={user}
+          onMenuToggle={() => setSidebarOpen((prev) => !prev)}
+        />
+        <main className="student-content">
+          <Outlet />
+        </main>
+      </div>
     </div>
   );
 }

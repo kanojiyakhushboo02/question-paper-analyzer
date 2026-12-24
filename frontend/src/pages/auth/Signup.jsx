@@ -38,18 +38,6 @@ function validate(values) {
     errors.email = "Please enter a valid email address.";
   }
 
-  if (!values.college.trim()) {
-    errors.college = "College name is required.";
-  }
-
-  if (!values.course.trim()) {
-    errors.course = "Course is required.";
-  }
-
-  if (!values.semester) {
-    errors.semester = "Please select your semester.";
-  }
-
   if (!values.password) {
     errors.password = "Password is required.";
   } else if (values.password.length < 8) {
@@ -146,7 +134,7 @@ export default function Signup() {
         />
 
         <InputField
-          label="College Name"
+          label="College Name (Optional)"
           name="college"
           value={values.college}
           onChange={handleChange}
@@ -156,7 +144,7 @@ export default function Signup() {
 
         <div className="form-row">
           <InputField
-            label="Course"
+            label="Course (Optional)"
             name="course"
             value={values.course}
             onChange={handleChange}
@@ -164,7 +152,7 @@ export default function Signup() {
             error={errors.course}
           />
           <SelectField
-            label="Semester"
+            label="Semester (Optional)"
             name="semester"
             value={values.semester}
             onChange={handleChange}

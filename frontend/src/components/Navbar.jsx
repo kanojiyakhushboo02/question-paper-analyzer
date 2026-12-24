@@ -5,9 +5,9 @@ import Button from "./Button.jsx";
 
 const links = [
   { to: "/", label: "Home", end: true },
-  { to: "/about", label: "About Us" },
+  { to: "/about", label: "About" },
   { to: "/contact", label: "Contact Us" },
-  { to: "/faq", label: "FAQ" },
+  { to: "/faq", label: "FAQ Assistant" },
 ];
 
 export default function Navbar() {

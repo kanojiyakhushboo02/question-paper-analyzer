@@ -9,12 +9,14 @@ export default function ForgotPassword() {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
+  const [serverMessage, setServerMessage] = useState("");
 
   const handleChange = (e) => {
     setEmail(e.target.value);
     setError("");
     if (status === "success" || status === "error") {
       setStatus("idle");
+      setServerMessage("");
     }
   };
 
@@ -32,10 +34,12 @@ export default function ForgotPassword() {
 
     setStatus("sending");
     try {
-      await forgotPassword(email.trim());
+      const data = await forgotPassword(email.trim());
       setEmail("");
+      setServerMessage(data.message);
       setStatus("success");
     } catch (err) {
+      setServerMessage(err.message || "Something went wrong. Please try again later.");
       setStatus("error");
     }
   };
@@ -44,19 +48,18 @@ export default function ForgotPassword() {
     <>
       <h1 className="auth-title">Forgot password?</h1>
       <p className="auth-subtitle">
-        Enter your registered email and we will send you a link to reset your
-        password.
+        Enter your registered email to request a password reset.
       </p>
 
       {status === "success" && (
         <Alert type="success">
-          If this email is registered, a password reset link has been sent.
-          Please check your inbox.
+          {serverMessage ||
+            "If this email is registered, a password reset request has been recorded."}
         </Alert>
       )}
       {status === "error" && (
         <Alert type="error">
-          Something went wrong. Please try again later.
+          {serverMessage || "Something went wrong. Please try again later."}
         </Alert>
       )}
 
@@ -73,7 +76,7 @@ export default function ForgotPassword() {
         />
 
         <Button type="submit" fullWidth disabled={status === "sending"}>
-          {status === "sending" ? "Sending..." : "Send Reset Link"}
+          {status === "sending" ? "Submitting..." : "Request Password Reset"}
         </Button>
       </form>
 

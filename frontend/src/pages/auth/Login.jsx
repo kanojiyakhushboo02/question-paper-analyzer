@@ -62,12 +62,12 @@ export default function Login() {
     setLoading(true);
     setServerError("");
     try {
-      const student = await loginRequest({
-        email: values.email,
+      const { student, token } = await loginRequest({
+        email: values.email.trim(),
         password: values.password,
         remember,
       });
-      login(student); // save the student in AuthContext
+      login(student, token, remember);
       navigate(redirectTo, { replace: true });
     } catch (err) {
       setServerError(err.message);
@@ -127,13 +127,6 @@ export default function Login() {
       <p className="auth-footer-text">
         Don&apos;t have an account? <Link to="/signup">Sign Up</Link>
       </p>
-
-      {/* TEMPORARY: remove in Phase 6 when the real backend exists */}
-      <div className="note-box auth-demo">
-        <strong>Demo account (temporary):</strong>
-        <br />
-        demo@student.com / Demo@1234
-      </div>
     </>
   );
 }

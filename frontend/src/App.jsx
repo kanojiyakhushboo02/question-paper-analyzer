@@ -18,6 +18,7 @@ import Dashboard from "./pages/student/Dashboard.jsx";
 import UploadPapers from "./pages/student/UploadPapers.jsx";
 import UploadedPapers from "./pages/student/UploadedPapers.jsx";
 import AnalyzeQuestions from "./pages/student/AnalyzeQuestions.jsx";
+import FaqAssistant from "./pages/student/FaqAssistant.jsx";
 import Profile from "./pages/student/Profile.jsx";
 
 import NotFound from "./pages/NotFound.jsx";
@@ -47,6 +48,7 @@ export default function App() {
           <Route path="/upload" element={<UploadPapers />} />
           <Route path="/papers" element={<UploadedPapers />} />
           <Route path="/analyze" element={<AnalyzeQuestions />} />
+          <Route path="/faq-assistant" element={<FaqAssistant />} />
           <Route path="/profile" element={<Profile />} />
         </Route>
       </Route>
